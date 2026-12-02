@@ -25,6 +25,7 @@ export type Database = {
           mensagem: string | null
           situacao: string
         }
+        ComputedFields: never
         Insert: {
           arquivo_modificado_em?: string | null
           concluido_em?: string | null
@@ -97,6 +98,7 @@ export type Database = {
           validade_de: string | null
           vendedor: string | null
         }
+        ComputedFields: never
         Insert: {
           agente?: string | null
           analise?: string | null
@@ -204,6 +206,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -229,6 +232,7 @@ export type Database = {
           produto_codigo: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -266,6 +270,7 @@ export type Database = {
           produto_codigo: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -296,6 +301,7 @@ export type Database = {
           nome: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -325,6 +331,7 @@ export type Database = {
           produto: string | null
           reprovadas: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_analistas: {
@@ -338,6 +345,7 @@ export type Database = {
           produto: string | null
           tempo_medio_horas: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_cliente_lista: {
@@ -345,6 +353,7 @@ export type Database = {
           cliente: string | null
           ofertas: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_cliente_media_geral: {
@@ -352,6 +361,7 @@ export type Database = {
           aprovadas: number | null
           reprovadas: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_clientes: {
@@ -366,6 +376,7 @@ export type Database = {
           rotas: number | null
           ultima_oferta: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_coloaders: {
@@ -379,6 +390,7 @@ export type Database = {
           rotas: number | null
           teus: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_cotacoes_em_analise: {
@@ -395,6 +407,7 @@ export type Database = {
           status: string | null
           vendedor: string | null
         }
+        ComputedFields: never
         Insert: {
           cliente?: string | null
           data_abertura?: string | null
@@ -442,6 +455,7 @@ export type Database = {
           ultima_abertura: string | null
           vendedores: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_motivos_perda: {
@@ -453,6 +467,7 @@ export type Database = {
           reprovacoes: number | null
           rota_recorrente: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ofertas_analitico: {
@@ -473,6 +488,7 @@ export type Database = {
           porto_origem: string | null
           rota_analitica: string | null
         }
+        ComputedFields: never
         Insert: {
           agente_analitico?: never
           analista_pricing?: never
@@ -521,6 +537,7 @@ export type Database = {
           produto: string | null
           reprovadas: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_qualidade_dados: {
@@ -531,6 +548,7 @@ export type Database = {
           produto: string | null
           vazios: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_rotas: {
@@ -550,6 +568,7 @@ export type Database = {
           rota: string | null
           teus: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_vendedores: {
@@ -563,6 +582,7 @@ export type Database = {
           rotas: number | null
           vendedor: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -585,7 +605,7 @@ export type Database = {
         Args: { p_agente?: string; p_anos?: number[]; p_meses?: number[] }
         Returns: Json
       }
-      agentes_opcoes_filtro: { Args: never; Returns: Json }
+      agentes_opcoes_filtro: { Args: Record<PropertyKey, never>; Returns: Json }
       analistas_analise: {
         Args: { p_analista?: string; p_anos?: number[]; p_meses?: number[] }
         Returns: Json
@@ -604,10 +624,22 @@ export type Database = {
         Args: { p_analista?: string; p_anos?: number[]; p_meses?: number[] }
         Returns: Json
       }
-      analistas_opcoes_filtro: { Args: never; Returns: Json }
-      atualizar_analises: { Args: never; Returns: undefined }
-      atualizar_analises_frete: { Args: never; Returns: undefined }
-      atualizar_analises_periodo: { Args: never; Returns: undefined }
+      analistas_opcoes_filtro: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      atualizar_analises: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      atualizar_analises_frete: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      atualizar_analises_periodo: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       cliente_ofertas_analise: {
         Args: {
           p_anos?: number[]
@@ -656,7 +688,10 @@ export type Database = {
         Args: { p_anos?: number[]; p_coloader?: string; p_meses?: number[] }
         Returns: Json
       }
-      coloaders_opcoes_filtro: { Args: never; Returns: Json }
+      coloaders_opcoes_filtro: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       dashboard_analise: {
         Args: {
           p_analista?: string
@@ -764,8 +799,14 @@ export type Database = {
         }
         Returns: Json
       }
-      dashboard_opcoes_filtro: { Args: never; Returns: Json }
-      modalidades_frete_opcoes: { Args: never; Returns: Json }
+      dashboard_opcoes_filtro: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      modalidades_frete_opcoes: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       motivos_perda_analise: {
         Args: { p_anos?: number[]; p_meses?: number[]; p_motivo?: string }
         Returns: Json
@@ -787,7 +828,10 @@ export type Database = {
         Args: { p_anos?: number[]; p_meses?: number[]; p_motivo?: string }
         Returns: Json
       }
-      motivos_perda_opcoes_filtro: { Args: never; Returns: Json }
+      motivos_perda_opcoes_filtro: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       ofertas_por_mes: {
         Args: {
           p_agente?: string
@@ -806,8 +850,11 @@ export type Database = {
         }
         Returns: Json
       }
-      produto_do_usuario: { Args: never; Returns: string }
-      produtos_do_usuario: { Args: never; Returns: string[] }
+      produto_do_usuario: { Args: Record<PropertyKey, never>; Returns: string }
+      produtos_do_usuario: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       qualidade_dados_analise: {
         Args: { p_anos?: number[]; p_meses?: number[] }
         Returns: Json
@@ -816,7 +863,10 @@ export type Database = {
         Args: { p_anos?: number[]; p_meses?: number[]; p_modalidade?: string }
         Returns: Json
       }
-      qualidade_dados_analise_padrao: { Args: never; Returns: Json }
+      qualidade_dados_analise_padrao: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       qualidade_dados_analise_periodo_calc: {
         Args: { p_anos?: number[]; p_meses?: number[] }
         Returns: Json
@@ -868,7 +918,7 @@ export type Database = {
         }
         Returns: Json
       }
-      rotas_opcoes_filtro: { Args: never; Returns: Json }
+      rotas_opcoes_filtro: { Args: Record<PropertyKey, never>; Returns: Json }
       tem_papel: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -876,7 +926,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      usuario_ativo: { Args: never; Returns: boolean }
+      usuario_ativo: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "usuario"
